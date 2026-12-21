@@ -498,12 +498,23 @@ MonoBehaviour:
   gameFinishInfoImage: {fileID: 3175878271104464064}
   showGameFinishInfoImage: 1
   gameFinishInfos: []
-  brickBreakerRange: {x: 2.3, y: 7.9}
-  fruitNinjaRange: {x: 2.4, y: 6.8}
-  tableTennisRange: {x: 2.1, y: 4.2}
-  hurdleRange: {x: 4.7, y: 8.9}
-  swimmingRange: {x: 4.2, y: 6.3}
-  boxingRange: {x: 5.8, y: 8.4}
+  modesNMaxCalories:
+  - mode: 0
+    maxCalories: 4
+  - mode: 1
+    maxCalories: 5
+  - mode: 2
+    maxCalories: 4
+  - mode: 3
+    maxCalories: 4
+  - mode: 4
+    maxCalories: 9
+  - mode: 5
+    maxCalories: 8
+  - mode: 6
+    maxCalories: 5
+  - mode: 7
+    maxCalories: 10
   currentMode: 0
 --- !u!114 &5440958248030938943
 MonoBehaviour:

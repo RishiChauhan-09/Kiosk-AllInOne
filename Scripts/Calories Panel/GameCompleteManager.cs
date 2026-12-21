@@ -33,27 +33,21 @@ public class GameCompleteManager : MonoBehaviour {
         singleHandUDP,
         JumpUDP,
         swimming,
-        boxing
+        boxing,
+        JumpCrouchUDP,
+        leftRightJumpCrouch
     }
 
+    [System.Serializable]
+    private class UDPModesNMaxCalories {
+        public Modes mode;
+        public float maxCalories;
+    }
 
-    [Header("Mode Range")]
-    public Vector2 brickBreakerRange = new Vector2(2.3f, 7.9f);      // x = min, y = max
-    public Vector2 fruitNinjaRange = new Vector2(2.4f, 6.8f);
-    public Vector2 tableTennisRange = new Vector2(2.1f, 4.2f);
-    public Vector2 hurdleRange = new Vector2(4.7f, 8.9f);
-    public Vector2 swimmingRange = new Vector2(4.2f, 6.3f);
-    public Vector2 boxingRange = new Vector2(5.8f, 8.4f);
+    [SerializeField] private List<UDPModesNMaxCalories> modesNMaxCalories;
 
     [Header("Settings")]
     public Modes currentMode = Modes.leftRightUDP;
-
-    public static float StartingTimer;
-
-    [RuntimeInitializeOnLoadMethod]
-    public static void InitializeGameCompletedManager() {
-        StartingTimer = Time.time;
-    }
 
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -90,10 +84,10 @@ public class GameCompleteManager : MonoBehaviour {
             seq.AppendInterval(1.5f);
             seq.Append(gameFinishInfoImage.rectTransform.SlideOutUI(Vector2.left));
             seq.AppendCallback(() => {
-                gameCompleteData.caloriesBurned = finalCalorie.ReceiveCalories();
-                float totalTime = Time.time - StartingTimer;
+                int finalCalories = finalCalorie.ReceiveCalories();
+                gameCompleteData.caloriesBurned = finalCalories;
 
-                gameCompleteData.fitnessLevel = CalculateFitnessLevel(GetMinMax(currentMode), gameCompleteData.caloriesBurned, totalTime);
+                gameCompleteData.fitnessLevel = CalculateFitnessLevel(finalCalories);
                 gameCompleteData.fitnessLevel = Mathf.Clamp(gameCompleteData.fitnessLevel, 0.1f, 1f);
 
                 gameCompletePanel.Show(gameCompleteData);
@@ -105,10 +99,10 @@ public class GameCompleteManager : MonoBehaviour {
 
             seq.AppendInterval(.65f);
             seq.AppendCallback(() => {
-                gameCompleteData.caloriesBurned = finalCalorie.ReceiveCalories();
-                float totalTime = Time.time - StartingTimer;
+                int finalCalories = finalCalorie.ReceiveCalories();
+                gameCompleteData.caloriesBurned = finalCalories;
 
-                gameCompleteData.fitnessLevel = CalculateFitnessLevel(GetMinMax(currentMode), gameCompleteData.caloriesBurned, totalTime);
+                gameCompleteData.fitnessLevel = CalculateFitnessLevel(finalCalories);
                 gameCompleteData.fitnessLevel = Mathf.Clamp(gameCompleteData.fitnessLevel, 0.1f, 1f);
 
                 gameCompletePanel.Show(gameCompleteData);
@@ -119,51 +113,16 @@ public class GameCompleteManager : MonoBehaviour {
 
     }
 
-    Vector2 GetMinMax(Modes modes) {
+    private float CalculateFitnessLevel(float currentCalories) {
+        float maxCalories = 4;
 
-        float min = 0f;
-        float max = 1f;
-
-        switch (modes) {
-            case Modes.leftRightUDP:
-                min = brickBreakerRange.x;
-                max = brickBreakerRange.y;
-                break;
-
-            case Modes.doubleHandsUDP:
-                min = fruitNinjaRange.x;
-                max = fruitNinjaRange.y;
-                break;
-
-            case Modes.singleHandUDP:
-                min = tableTennisRange.x;
-                max = tableTennisRange.y;
-                break;
-
-            case Modes.JumpUDP:
-                min = hurdleRange.x;
-                max = hurdleRange.y;
-                break;
-
-            case Modes.swimming:
-                min = swimmingRange.x;
-                max = swimmingRange.y;
-                break;
-
-            case Modes.boxing:
-                min = boxingRange.x;
-                max = boxingRange.y;
-                break;
-
+        foreach(UDPModesNMaxCalories caloriesNModes in modesNMaxCalories) {
+            if(caloriesNModes.mode == currentMode) {
+                maxCalories = caloriesNModes.maxCalories;
+            }
         }
 
-        return new Vector2(min, max);
-    }
-
-    float CalculateFitnessLevel(Vector2 minMax, float calories, float totalTime) {
-        float minVal = minMax.x;
-        float maxVal = minMax.y;
-        return Mathf.Clamp01((calories / (totalTime / 60)) - minVal / (maxVal - minVal));
+        return Mathf.Clamp01(currentCalories / maxCalories);
     }
 }
 
