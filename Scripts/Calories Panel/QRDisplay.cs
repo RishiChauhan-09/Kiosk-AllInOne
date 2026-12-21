@@ -13,7 +13,7 @@ namespace PaymentManagement
         [SerializeField] private RawImage qrDisplay;
 
         [Header("QR file location")]
-        [SerializeField] private string qrPath = "/tmp/kiosk_qr.png";
+        [SerializeField] private string qrPath = "/home/nilee/kiosk/agent/qr_extract/qr.jpg";
 
         [Header("Auto-reload")]
         [SerializeField] private bool autoReload = true;
@@ -21,13 +21,6 @@ namespace PaymentManagement
 
         private System.DateTime lastWriteTime;
         private float timer;
-
-        private void Awake()
-        {
-            qrPath = "/tmp/kiosk_qr.png";
-        }
-
-        //private void Start() => TryLoad();
 
         private void Update()
         {

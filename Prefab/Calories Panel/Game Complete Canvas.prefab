@@ -1557,7 +1557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QRDisplay
   qrDisplay: {fileID: 1868115148964047324}
-  qrPath: /tmp/kiosk_qr.png
+  qrPath: /home/nilee/kiosk/agent/qr_extract/qr.jpg
   autoReload: 1
   checkInterval: 1
 --- !u!1 &3187834802160081304
