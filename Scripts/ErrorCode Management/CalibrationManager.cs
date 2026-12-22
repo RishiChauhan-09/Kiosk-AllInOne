@@ -109,6 +109,8 @@ namespace ArcadeLX.Manager
         {
             if (isCalibrated)
                 calibrationStatus.gameObject.SetActive(false);
+            else
+                calibrationStatus.gameObject.SetActive(true);
 
             hasCalibrated = isCalibrated;
         }

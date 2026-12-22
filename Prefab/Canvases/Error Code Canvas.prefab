@@ -169,7 +169,6 @@ MonoBehaviour:
   errorCodeDatas:
   - {fileID: 11400000, guid: d6ea6fc865697ac4492f04a20fba07c2, type: 2}
   - {fileID: 11400000, guid: dee3c5cb230aad84e93e2d3a2b9bc8db, type: 2}
-  - {fileID: 11400000, guid: 621fef3dc5f0f7641a6ffcf941bc8018, type: 2}
   - {fileID: 11400000, guid: 04e4b275073e41b40826435108f76702, type: 2}
   - {fileID: 11400000, guid: 2c3244a6ad432e44fbb41afc33dcde91, type: 2}
   errorPanelRect: {fileID: 7138273177905513320}
@@ -185,14 +184,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4521882184319070832}
     m_Modifications:
-    - target: {fileID: 587076111787760571, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
-      propertyPath: m_UpdateMode
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5459628918554132742, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
-      propertyPath: m_UpdateMode
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 6577058851151309731, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: gameExitManager
       value: 
@@ -200,10 +191,6 @@ PrefabInstance:
     - target: {fileID: 8327566374898426685, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: m_Name
       value: Calibration Panel
-      objectReference: {fileID: 0}
-    - target: {fileID: 8327566374898426685, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8597280884129522097, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: m_Pivot.x
