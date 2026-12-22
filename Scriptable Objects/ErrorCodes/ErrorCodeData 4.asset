@@ -15,3 +15,4 @@ MonoBehaviour:
   ErrorCode: 404
   ErrorCodeTitle: Not in Frame
   ErrorCodeMessage: 'Get in frame & raise your hand '
+  animationMsg: Raise hand to recalibrate

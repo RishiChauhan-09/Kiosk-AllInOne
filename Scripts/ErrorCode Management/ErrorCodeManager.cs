@@ -15,6 +15,7 @@ namespace ArcadeLX.Manager
         [SerializeField] private RectTransform errorPopupRect;
         [SerializeField] private TMP_Text errorCodeTitleText;
         [SerializeField] private TMP_Text errorCodeDescriptionText;
+        [SerializeField] private TMP_Text animationMsgText;
 
         [Header("Script References")]
         [SerializeField] private CalibrationManager calibrationManager;
@@ -26,6 +27,8 @@ namespace ArcadeLX.Manager
             errorPanelRect.gameObject.SetActive(true);
             errorCodeTitleText.text = errorCodeData.ErrorCodeTitle;
             errorCodeDescriptionText.text = errorCodeData.ErrorCodeMessage;
+            animationMsgText.text = errorCodeData.animationMsg;
+
             errorPopupRect.localScale = Vector2.one * 0.5f;
 
             errorPopupRect.DOScale(1, 1).SetEase(Ease.OutBack).OnComplete(() =>

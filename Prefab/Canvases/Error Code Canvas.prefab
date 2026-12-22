@@ -175,6 +175,7 @@ MonoBehaviour:
   errorPopupRect: {fileID: 4129612711150453990}
   errorCodeTitleText: {fileID: 4015988481114659996}
   errorCodeDescriptionText: {fileID: 6459653387840454560}
+  animationMsgText: {fileID: 7081882997097585830}
   calibrationManager: {fileID: 5699860473692572026}
 --- !u!1001 &1468051207146316505
 PrefabInstance:
@@ -184,13 +185,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4521882184319070832}
     m_Modifications:
+    - target: {fileID: 735821516259454538, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_Name
+      value: Animation msg
+      objectReference: {fileID: 0}
+    - target: {fileID: 2586254713299959365, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_text
+      value: Camera feed distorted
+      objectReference: {fileID: 0}
+    - target: {fileID: 2586254713299959365, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_fontSize
+      value: 63.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2586254713299959365, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003109435261091128, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 721
+      objectReference: {fileID: 0}
     - target: {fileID: 6577058851151309731, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: gameExitManager
       value: 
       objectReference: {fileID: 2280571961465305722}
+    - target: {fileID: 6851842950927400377, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 702.4
+      objectReference: {fileID: 0}
     - target: {fileID: 8327566374898426685, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: m_Name
       value: Calibration Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8327566374898426685, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8509683278480637567, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_fontSize
+      value: 56.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 8509683278480637567, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8597280884129522097, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: m_Pivot.x
@@ -307,6 +344,17 @@ MonoBehaviour:
 --- !u!114 &6459653387840454560 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5619045667170868601, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+  m_PrefabInstance: {fileID: 1468051207146316505}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &7081882997097585830 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8509683278480637567, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
   m_PrefabInstance: {fileID: 1468051207146316505}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}

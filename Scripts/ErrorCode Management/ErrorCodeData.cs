@@ -8,6 +8,7 @@ namespace ArcadeLX.Manager
         public int ErrorCode;
         public string ErrorCodeTitle;
         public string ErrorCodeMessage;
+        public string animationMsg;
     }
 
 }

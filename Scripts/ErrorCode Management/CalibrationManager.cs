@@ -12,7 +12,7 @@ namespace ArcadeLX.Manager
 
         [SerializeField] ClipData clipData;
         [SerializeField] Animator animator;
-        [SerializeField] TMP_Text hintText;
+        // [SerializeField] TMP_Text hintText;
         [SerializeField] private AudioSource audioSource;
 
         [Header("References")]
@@ -20,6 +20,7 @@ namespace ArcadeLX.Manager
         [SerializeField] private GameExitManager gameExitManager;
 
         [Header("Debugging (Read Only)")]
+        [SerializeField] private CommunicatorParent communicatorParent;
         [SerializeField] private bool hasCalibrated = false;
         [SerializeField] private bool skipCalibration;
 
@@ -29,6 +30,9 @@ namespace ArcadeLX.Manager
 
         public static event Action OnCalibrationComplete;
 
+        private void Awake(){
+            communicatorParent = FindAnyObjectByType<CommunicatorParent>(); 
+        }
 
         [ContextMenu("Start StartCalibration")]
         public void StartCalibration(int waitTime)
@@ -50,7 +54,7 @@ namespace ArcadeLX.Manager
 
         IEnumerator StartSequence()
         {
-            hintText.text = clipData.AnimationMessage;
+            // hintText.text = clipData.AnimationMessage;
 
             yield return new WaitForSecondsRealtime(1);
 
@@ -61,7 +65,7 @@ namespace ArcadeLX.Manager
             }
 
             PlayAnimation();
-            yield return new WaitUntil(() => hasCalibrated || Keyboard.current.spaceKey.wasReleasedThisFrame);
+            yield return new WaitUntil(() => (!communicatorParent.IsAbandoned && hasCalibrated) || Keyboard.current.spaceKey.wasReleasedThisFrame);
             TutorialComplete();
 
         }

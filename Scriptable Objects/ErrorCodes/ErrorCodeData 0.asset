@@ -16,3 +16,4 @@ MonoBehaviour:
   ErrorCodeTitle: Camera Feed Distorted
   ErrorCodeMessage: The camera feed appears blurry or distorted. Please check your
     camera lens and ensure it is clean and unobstructed.
+  animationMsg: 
