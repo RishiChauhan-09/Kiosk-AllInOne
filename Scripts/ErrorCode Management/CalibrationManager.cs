@@ -4,23 +4,18 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace ArcadeLX.Manager
-{
+namespace ArcadeLX.Manager {
 
-    public class CalibrationManager : MonoBehaviour
-    {
+    public class CalibrationManager : MonoBehaviour {
 
-        [SerializeField] ClipData clipData;
-        [SerializeField] Animator animator;
-        // [SerializeField] TMP_Text hintText;
         [SerializeField] private AudioSource audioSource;
 
         [Header("References")]
+        [SerializeField] private CommunicatorParent communicatorParent;
         [SerializeField] private CallibrationStatus calibrationStatus;
         [SerializeField] private GameExitManager gameExitManager;
 
         [Header("Debugging (Read Only)")]
-        [SerializeField] private CommunicatorParent communicatorParent;
         [SerializeField] private bool hasCalibrated = false;
         [SerializeField] private bool skipCalibration;
 
@@ -30,13 +25,13 @@ namespace ArcadeLX.Manager
 
         public static event Action OnCalibrationComplete;
 
-        private void Awake(){
-            communicatorParent = FindAnyObjectByType<CommunicatorParent>(); 
+        private void Awake() {
+            communicatorParent = FindAnyObjectByType<CommunicatorParent>();
         }
 
+
         [ContextMenu("Start StartCalibration")]
-        public void StartCalibration(int waitTime)
-        {
+        public void StartCalibration(int waitTime) {
             exitWaitTime = waitTime;
             gameObject.SetActive(true);
             Time.timeScale = 0;
@@ -45,21 +40,16 @@ namespace ArcadeLX.Manager
             StartCoroutine(StartExitCountdown());
         }
 
-        public void StopCalibration()
-        {
+        public void StopCalibration() {
             StopAllCoroutines();
             gameObject.SetActive(false);
         }
 
 
-        IEnumerator StartSequence()
-        {
-            // hintText.text = clipData.AnimationMessage;
-
+        IEnumerator StartSequence() {
             yield return new WaitForSecondsRealtime(1);
 
-            if (skipCalibration)
-            {
+            if (skipCalibration) {
                 TutorialComplete();
                 yield break;
             }
@@ -71,15 +61,13 @@ namespace ArcadeLX.Manager
         }
 
 
-        private IEnumerator StartExitCountdown()
-        {
+        private IEnumerator StartExitCountdown() {
             int count = exitWaitTime;
             countdownText.text = count.ToString();
 
             yield return new WaitForSecondsRealtime(1);
 
-            while (count > 0)
-            {
+            while (count > 0) {
                 yield return new WaitForSecondsRealtime(1);
 
                 count--;
@@ -91,14 +79,11 @@ namespace ArcadeLX.Manager
 
         }
 
-        void PlayAnimation()
-        {
-            animator.Play(clipData.AnimationId);
-            audioSource.PlayOneShot(clipData.AudioClip);
+        private void PlayAnimation() {
+
         }
 
-        void TutorialComplete()
-        {
+        void TutorialComplete() {
             StopAllCoroutines();
             gameObject.SetActive(false);
             Time.timeScale = 1;
@@ -109,8 +94,7 @@ namespace ArcadeLX.Manager
         /// Use this in udp method for raising event
         /// </summary>
         /// <param name="isCalibrated"></param>
-        public void SetCalibrated(bool isCalibrated)
-        {
+        public void SetCalibrated(bool isCalibrated) {
             if (isCalibrated)
                 calibrationStatus.gameObject.SetActive(false);
             else

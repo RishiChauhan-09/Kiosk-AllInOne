@@ -11,15 +11,19 @@ namespace ArcadeLX.Manager {
     public class TutorialManager : MonoBehaviour {
 
         [SerializeField] private bool skipTutorial;
+        [SerializeField] private bool playOnStart = true;
+        [SerializeField] private TutorialLanguage tutorialLanguage;
 
-        [SerializeField] ClipData[] clipDatas;
-        [SerializeField] Image[] stepImages;
-        [SerializeField] Sprite completeSprite;
-        [SerializeField] Animator animator;
-        [SerializeField] TMP_Text hintText;
-        [SerializeField] private AudioSource audioSource;
+        [Header("Assets References")]
+        [SerializeField] private ClipData[] clipDatas;
+        [SerializeField] private Animator animator;
+        [SerializeField] private AnimatorOverrideController animatorOverrideController;
 
         [Header("References")]
+        [SerializeField] private Image[] stepImages;
+        [SerializeField] private Sprite completeSprite;
+        [SerializeField] private TMP_Text hintText;
+        [SerializeField] private AudioSource audioSource;
         [SerializeField] private CallibrationStatus calibrationStatus;
 
         [Header("Debugging (Read Only)")]
@@ -32,13 +36,21 @@ namespace ArcadeLX.Manager {
             SetClipImages();
         }
 
+        private void Awake() {
+            animator.runtimeAnimatorController = animatorOverrideController;
+        }
+
+        private void Start() {
+            if (playOnStart) {
+                StartTutorial();
+            }
+        }
+
 #if UNITY_EDITOR
-        void Update()
-        {
-            if (Keyboard.current.tabKey.wasPressedThisFrame)
-            {
+        void Update() {
+            if (Keyboard.current.tabKey.wasPressedThisFrame) {
                 hasCalibrated = true;
-            }   
+            }
         }
 #endif
 
@@ -64,9 +76,9 @@ namespace ArcadeLX.Manager {
             hintText.text = clipDatas[currentClipNo].AnimationMessage;
 
             ClipData clipData = clipDatas[currentClipNo];
-            PlayClip(clipData);
+            PlayClip(clipData, currentClipNo);
 
-            audioSource.PlayOneShot(clipDatas[currentClipNo].AudioClip);
+            audioSource.PlayOneShot(clipDatas[currentClipNo].GetAudioClip(tutorialLanguage));
 
             yield return new WaitForSeconds(clipDatas[currentClipNo].Duration);
 
@@ -76,11 +88,19 @@ namespace ArcadeLX.Manager {
             StartCoroutine(StartSequence());
         }
 
-        void PlayClip(ClipData clipData) {
-            animator.Play(clipData.AnimationId);
+        private void PlayClip(ClipData clipData, int index) {
+            if (index == 0)
+                return;
+
+            Debug.Log($"Original Controller: {animator.runtimeAnimatorController.name}");
+            Debug.Log($"Override Clip: {clipData.animationClip?.name}");
+
+            animatorOverrideController["Main Animation"] = clipData.animationClip;
+            animator.runtimeAnimatorController = animatorOverrideController;
+            animator.Play("Main Animation", 0, 0f);
         }
 
-        void TutorialComplete() {
+        private void TutorialComplete() {
             gameObject.SetActive(false);
             OnTutorialCompleted?.Invoke();
 
@@ -92,11 +112,11 @@ namespace ArcadeLX.Manager {
         /// </summary>
         /// <param name="isCalibrated"></param>
         public void SetCalibrated(bool isCalibrated) {
-            if (isCalibrated) 
+            if (isCalibrated)
                 calibrationStatus.gameObject.SetActive(false);
-            else 
+            else
                 calibrationStatus.gameObject.SetActive(true);
-            
+
             hasCalibrated = isCalibrated;
         }
 

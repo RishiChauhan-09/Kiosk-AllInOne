@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f514c781f4e83414992313e5be87f76a, type: 3}
   m_Name: Raise Hands
   m_EditorClassIdentifier: Assembly-CSharp::ClipData
-  AnimationId: Raise Hand
-  AnimationMessage: Raise your hands up
+  animationClip: {fileID: 7400000, guid: 48858be94afef4847af9ccc3f8f39cc8, type: 2}
+  AnimationMessage: Raise your hands
   Duration: 3
-  AudioClip: {fileID: 8300000, guid: b8b03d65b96c72e4588178392774f431, type: 3}
+  audioClipsData:
+  - tutorialLanguage: 0
+    audioClip: {fileID: 8300000, guid: b8b03d65b96c72e4588178392774f431, type: 3}
+  - tutorialLanguage: 1
+    audioClip: {fileID: 8300000, guid: 3427c3cd4b9adc34fb7ad0ba5942979b, type: 3}

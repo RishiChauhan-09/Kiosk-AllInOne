@@ -1,11 +1,12 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-namespace ArcadeLX.Manager
-{
-    public class ErrorCodeManager : MonoBehaviour
-    {
+namespace ArcadeLX.Manager {
+
+    public class ErrorCodeManager : MonoBehaviour {
+
         [Header("Settings")]
         [SerializeField] private int exitWaitTime = 20;
         [SerializeField] private ErrorCodeData[] errorCodeDatas;
@@ -15,24 +16,23 @@ namespace ArcadeLX.Manager
         [SerializeField] private RectTransform errorPopupRect;
         [SerializeField] private TMP_Text errorCodeTitleText;
         [SerializeField] private TMP_Text errorCodeDescriptionText;
-        [SerializeField] private TMP_Text animationMsgText;
+        [SerializeField] private Image mainErrorImage;
 
         [Header("Script References")]
         [SerializeField] private CalibrationManager calibrationManager;
 
         #region Private Methods
 
-        private void ShowRecalibrationPanel(ErrorCodeData errorCodeData)
-        {
+        private void ShowRecalibrationPanel(ErrorCodeData errorCodeData) {
             errorPanelRect.gameObject.SetActive(true);
+
             errorCodeTitleText.text = errorCodeData.ErrorCodeTitle;
             errorCodeDescriptionText.text = errorCodeData.ErrorCodeMessage;
-            animationMsgText.text = errorCodeData.animationMsg;
+            mainErrorImage.sprite = errorCodeData.mainImage;
 
             errorPopupRect.localScale = Vector2.one * 0.5f;
 
-            errorPopupRect.DOScale(1, 1).SetEase(Ease.OutBack).OnComplete(() =>
-            {
+            errorPopupRect.DOScale(1, 1).SetEase(Ease.OutBack).OnComplete(() => {
                 calibrationManager.StartCalibration(exitWaitTime);
             }).SetUpdate(true);
 
@@ -43,14 +43,10 @@ namespace ArcadeLX.Manager
         #region Public Methods
 
         // Only Execute if 404
-        public void OnErrorCodeFound(int errorCode)
-        {
-            //if (errorCode != 404) return;
+        public void OnErrorCodeFound(int errorCode) {
 
-            foreach (var errorCodeData in errorCodeDatas)
-            {
-                if (errorCodeData.ErrorCode == errorCode)
-                {
+            foreach (var errorCodeData in errorCodeDatas) {
+                if (errorCodeData.ErrorCode == errorCode) {
                     ShowRecalibrationPanel(errorCodeData);
                     return;
                 }
@@ -61,10 +57,8 @@ namespace ArcadeLX.Manager
 
 
         //Testing 
-
         [ContextMenu("TestErrorCode")]
-        public void TestErrorCode()
-        {
+        public void TestErrorCode() {
             OnErrorCodeFound(404);
         }
 
@@ -127,5 +121,6 @@ namespace ArcadeLX.Manager
         //     calibrationManager.StartCalibration();
         // }
         #endregion
+
     }
 }
