@@ -69,6 +69,7 @@ namespace PaymentManagement
 
                     if(paymentDetailResponseData.replay_price <= 0) {
                         paymentPanelManager.OnPaymentSuccessfullyCanceled();
+                        return;
                     }
 
                     InitiatePayment();
