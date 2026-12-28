@@ -1,3 +1,4 @@
+using ArcadeLX.Manager;
 using System;
 using System.IO;
 using System.Security.Cryptography;
@@ -65,6 +66,11 @@ namespace PaymentManagement
                     string json = request.downloadHandler.text;
 
                     paymentDetailResponseData = JsonUtility.FromJson<PaymentDetailResponse>(json);
+
+                    if(paymentDetailResponseData.replay_price <= 0) {
+                        paymentPanelManager.OnPaymentSuccessfullyCanceled();
+                    }
+
                     InitiatePayment();
                 }
                 else

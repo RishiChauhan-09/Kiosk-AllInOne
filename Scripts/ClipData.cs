@@ -17,14 +17,30 @@ namespace ArcadeLX.Manager {
 
         public AudioClipData[] audioClipsData;
 
-        public AudioClip GetAudioClip(TutorialLanguage language = TutorialLanguage.English) {
+        //public AudioClip GetAudioClip(TutorialLanguage language = TutorialLanguage.English) {
+        //    foreach (AudioClipData audioClipData in audioClipsData) {
+        //        if(language == audioClipData.tutorialLanguage) {
+        //            return audioClipData.audioClip;
+        //        }
+        //    }
+
+        //    return null;
+        //}
+
+        public AudioClip GetAudioClip() {
+            TutorialLanguage language = IsHindi() ? TutorialLanguage.Hindi : TutorialLanguage.English;
+
             foreach (AudioClipData audioClipData in audioClipsData) {
-                if(language == audioClipData.tutorialLanguage) {
+                if (language == audioClipData.tutorialLanguage) {
                     return audioClipData.audioClip;
                 }
             }
 
             return null;
+        }
+
+        private bool IsHindi() {
+            return true;
         }
 
     }

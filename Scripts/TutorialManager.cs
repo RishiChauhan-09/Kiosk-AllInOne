@@ -78,7 +78,7 @@ namespace ArcadeLX.Manager {
             ClipData clipData = clipDatas[currentClipNo];
             PlayClip(clipData, currentClipNo);
 
-            audioSource.PlayOneShot(clipDatas[currentClipNo].GetAudioClip(tutorialLanguage));
+            audioSource.PlayOneShot(clipDatas[currentClipNo].GetAudioClip());
 
             yield return new WaitForSeconds(clipDatas[currentClipNo].Duration);
 
