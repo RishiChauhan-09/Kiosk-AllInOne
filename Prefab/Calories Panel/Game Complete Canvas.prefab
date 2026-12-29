@@ -499,7 +499,13 @@ MonoBehaviour:
   gameFinishInfoImage: {fileID: 3175878271104464064}
   audioSource: {fileID: 6061284639239305935}
   showGameFinishInfoImage: 1
-  gameFinishInfos: []
+  gameFinishInfos:
+  - gameFinishType: 0
+    sprite: {fileID: 4349823220275979600, guid: a24bf9c8a1bfdd544a6e4a69bcaa6717, type: 3}
+    audioClip: {fileID: 8300000, guid: 8a3e816fc85349346ac90b68c66f7a20, type: 3}
+  - gameFinishType: 1
+    sprite: {fileID: 21300000, guid: 094b4793b9e729348b33ea605d5a44ee, type: 3}
+    audioClip: {fileID: 8300000, guid: e34c66317e13b3f4d89cb89a0b613636, type: 3}
   modesNMaxCalories:
   - mode: 0
     maxCalories: 4
@@ -585,7 +591,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 0
+  Priority: 128
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
@@ -5673,10 +5679,10 @@ RectTransform:
   - {fileID: 6846413567190136005}
   m_Father: {fileID: 6261484418295551949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 25.4031, y: -50}
+  m_SizeDelta: {x: 187.86, y: 76.57}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3278001186447265240
 CanvasRenderer:
@@ -6212,10 +6218,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2186199355653270362}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 26.62085, y: -50}
+  m_SizeDelta: {x: 187.86, y: 76.57}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5468265299161730738
 CanvasRenderer:

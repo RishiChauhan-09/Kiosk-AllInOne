@@ -75,7 +75,7 @@ namespace ArcadeLX.Manager {
 
 
             bool IsSTillCalibrating() {
-                return !communicatorParent.IsAbandoned || !hasCalibrated;
+                return communicatorParent.IsAbandoned || !hasCalibrated;
             }
         }
 

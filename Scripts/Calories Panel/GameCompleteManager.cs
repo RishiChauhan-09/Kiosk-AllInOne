@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using DG.Tweening;
 using Arcadelx.Analytics;
-using ArcadeLX;
 
 public class GameCompleteManager : MonoBehaviour
 {
@@ -12,7 +11,6 @@ public class GameCompleteManager : MonoBehaviour
     [SerializeField] FinalCalorieReceiver finalCalorie;
     [SerializeField] private Image gameFinishInfoImage;
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioDucking audioDucking;
 
     public enum GameFinishType
     {
