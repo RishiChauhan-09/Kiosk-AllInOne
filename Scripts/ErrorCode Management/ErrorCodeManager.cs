@@ -21,21 +21,38 @@ namespace ArcadeLX.Manager {
         [Header("Script References")]
         [SerializeField] private CalibrationManager calibrationManager;
 
+        [Header("Testing")]
+        [SerializeField] private int currentErrorCode = 0;
+        [SerializeField] private ErrorCodeData errorCodeData;
+
+
         #region Private Methods
 
         private void ShowRecalibrationPanel(ErrorCodeData errorCodeData) {
-            errorPanelRect.gameObject.SetActive(true);
-
             errorCodeTitleText.text = errorCodeData.ErrorCodeTitle;
             errorCodeDescriptionText.text = errorCodeData.ErrorCodeMessage;
             mainErrorImage.sprite = errorCodeData.mainImage;
 
-            errorPopupRect.localScale = Vector2.one * 0.5f;
-
-            errorPopupRect.DOScale(1, 1).SetEase(Ease.OutBack).OnComplete(() => {
+            if (errorPanelRect.gameObject.activeInHierarchy) {
                 calibrationManager.StartCalibration(exitWaitTime);
-            }).SetUpdate(true);
 
+            } else {
+                errorPanelRect.gameObject.SetActive(true);
+
+                errorPopupRect.localScale = Vector2.one * 0.5f;
+
+                errorPopupRect.DOScale(1, 1).SetEase(Ease.OutBack).OnComplete(() => {
+                    calibrationManager.StartCalibration(exitWaitTime);
+                }).SetUpdate(true);
+            }
+
+            CalibrationManager.OnCalibrationComplete -= OnErrorCodeCompleted;
+            CalibrationManager.OnCalibrationComplete += OnErrorCodeCompleted;
+        }
+
+        private void OnErrorCodeCompleted() {
+            currentErrorCode = 0;
+            CalibrationManager.OnCalibrationComplete -= OnErrorCodeCompleted;
         }
 
         #endregion
@@ -44,6 +61,11 @@ namespace ArcadeLX.Manager {
 
         // Only Execute if 404
         public void OnErrorCodeFound(int errorCode) {
+
+            if (currentErrorCode == errorCode)
+                return;
+
+            currentErrorCode = errorCode;
 
             foreach (var errorCodeData in errorCodeDatas) {
                 if (errorCodeData.ErrorCode == errorCode) {
@@ -59,7 +81,7 @@ namespace ArcadeLX.Manager {
         //Testing 
         [ContextMenu("TestErrorCode")]
         public void TestErrorCode() {
-            OnErrorCodeFound(404);
+            OnErrorCodeFound(errorCodeData.ErrorCode);
         }
 
         #region Usless Maybe

@@ -14,30 +14,39 @@ namespace ArcadeLX.Manager {
         [SerializeField] private CommunicatorParent communicatorParent;
         [SerializeField] private CallibrationStatus calibrationStatus;
         [SerializeField] private GameExitManager gameExitManager;
+        [SerializeField] private ErrorCodeManager errorCodeManager;
 
         [Header("Debugging (Read Only)")]
         [SerializeField] private bool hasCalibrated = false;
         [SerializeField] private bool skipCalibration;
 
         [Header("Exit Setting")]
-        [SerializeField] private int exitWaitTime = 20;
+        private int exitWaitTime = 20;
         [SerializeField] private TMP_Text countdownText;
 
         public static event Action OnCalibrationComplete;
 
+        private Coroutine exitCountdownRoutine;
+        private Coroutine startRoutine;
+
         private void Awake() {
             communicatorParent = FindAnyObjectByType<CommunicatorParent>();
+            exitCountdownRoutine = null;
         }
 
 
         [ContextMenu("Start StartCalibration")]
         public void StartCalibration(int waitTime) {
             exitWaitTime = waitTime;
-            gameObject.SetActive(true);
             Time.timeScale = 0;
-            StopAllCoroutines();
-            StartCoroutine(StartSequence());
-            StartCoroutine(StartExitCountdown());
+
+            if(startRoutine != null)
+                StopCoroutine(startRoutine);
+            startRoutine = StartCoroutine(StartSequence());
+
+
+            if(exitCountdownRoutine == null)                     // only making new coroutine if there is no other exit coroutine running
+                exitCountdownRoutine = StartCoroutine(StartExitCountdown());
         }
 
         public void StopCalibration() {
@@ -54,10 +63,20 @@ namespace ArcadeLX.Manager {
                 yield break;
             }
 
-            PlayAnimation();
-            yield return new WaitUntil(() => (!communicatorParent.IsAbandoned && hasCalibrated) || Keyboard.current.spaceKey.wasReleasedThisFrame);
+            while (IsSTillCalibrating()) {
+                if (!communicatorParent.IsAbandoned && !hasCalibrated) {
+                    errorCodeManager.OnErrorCodeFound(404);             // hard coded
+                }
+
+                yield return null;
+            }
+
             TutorialComplete();
 
+
+            bool IsSTillCalibrating() {
+                return !communicatorParent.IsAbandoned || !hasCalibrated;
+            }
         }
 
 
@@ -75,11 +94,9 @@ namespace ArcadeLX.Manager {
 
             }
 
+            exitCountdownRoutine = null;
+
             gameExitManager.TriggerExitSequence();
-
-        }
-
-        private void PlayAnimation() {
 
         }
 

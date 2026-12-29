@@ -38,7 +38,7 @@ namespace PaymentManagement
 
             if(Offline)
             {
-                paymentPanelManager.OnPaymentSuccessfullyCanceled();
+                paymentPanelManager.OnPaymentSuccessfullyCanceled();    
             }
 
             SetupIds();

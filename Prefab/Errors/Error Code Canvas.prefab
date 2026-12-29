@@ -177,6 +177,7 @@ MonoBehaviour:
   errorCodeDescriptionText: {fileID: 6459653387840454560}
   mainErrorImage: {fileID: 6354686695420061799}
   calibrationManager: {fileID: 5699860473692572026}
+  errorCodeData: {fileID: 11400000, guid: 2c3244a6ad432e44fbb41afc33dcde91, type: 2}
 --- !u!1001 &1468051207146316505
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -189,6 +190,10 @@ PrefabInstance:
       propertyPath: gameExitManager
       value: 
       objectReference: {fileID: 2280571961465305722}
+    - target: {fileID: 6577058851151309731, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
+      propertyPath: errorCodeManager
+      value: 
+      objectReference: {fileID: 4684007388671797893}
     - target: {fileID: 8327566374898426685, guid: dd22b56d5a6500146a71af15540ed368, type: 3}
       propertyPath: m_Name
       value: Calibration Panel
