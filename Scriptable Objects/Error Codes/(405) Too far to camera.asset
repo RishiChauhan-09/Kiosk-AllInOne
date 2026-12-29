@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558d9692c300d9b4f98c44f234d1cb28, type: 3}
-  m_Name: ErrorCodeData 4
+  m_Name: (405) Too far to camera
   m_EditorClassIdentifier: ArcadeLX.KioskTutorials::ArcadeLX.Manager.ErrorCodeData
-  ErrorCode: 404
-  ErrorCodeTitle: Not in Frame
-  ErrorCodeMessage: 'Get in frame & raise your hand '
+  ErrorCode: 405
+  ErrorCodeTitle: Too far to camera
+  ErrorCodeMessage: Please step closer to resume game
   mainImage: {fileID: 21300000, guid: 7846e9b229ae4fd4c99f6ebcbeff1dc1, type: 3}

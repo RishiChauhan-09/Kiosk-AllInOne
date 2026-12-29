@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558d9692c300d9b4f98c44f234d1cb28, type: 3}
-  m_Name: ErrorCodeData 2
+  m_Name: (402) Camera unavailable
   m_EditorClassIdentifier: ArcadeLX.KioskTutorials::ArcadeLX.Manager.ErrorCodeData
   ErrorCode: 402
   ErrorCodeTitle: Camera Unavailable

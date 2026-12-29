@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558d9692c300d9b4f98c44f234d1cb28, type: 3}
-  m_Name: ErrorCodeData 1
+  m_Name: (404) Not in Frame
   m_EditorClassIdentifier: ArcadeLX.KioskTutorials::ArcadeLX.Manager.ErrorCodeData
-  ErrorCode: 401
-  ErrorCodeTitle: Multiple People Detected
-  ErrorCodeMessage: Make sure there is just one person in frame
-  mainImage: {fileID: 21300000, guid: d897763badf10944b826f143c0572809, type: 3}
+  ErrorCode: 404
+  ErrorCodeTitle: Not in Frame
+  ErrorCodeMessage: 'Get in frame & raise your hand '
+  mainImage: {fileID: 21300000, guid: 7846e9b229ae4fd4c99f6ebcbeff1dc1, type: 3}

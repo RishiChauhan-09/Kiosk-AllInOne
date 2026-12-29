@@ -10,10 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558d9692c300d9b4f98c44f234d1cb28, type: 3}
-  m_Name: ErrorCodeData 3
+  m_Name: (401) Multiple people detected
   m_EditorClassIdentifier: ArcadeLX.KioskTutorials::ArcadeLX.Manager.ErrorCodeData
-  ErrorCode: 403
-  ErrorCodeTitle: Too Close to Camera
-  ErrorCodeMessage: Please move a little farther away from the camera to continue
-    playing.
-  mainImage: {fileID: 21300000, guid: 0d3251b41f3122248b6bdef842dcddb2, type: 3}
+  ErrorCode: 401
+  ErrorCodeTitle: Multiple People Detected
+  ErrorCodeMessage: Make sure there is just one person in frame
+  mainImage: {fileID: 21300000, guid: d897763badf10944b826f143c0572809, type: 3}

@@ -171,12 +171,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dee3c5cb230aad84e93e2d3a2b9bc8db, type: 2}
   - {fileID: 11400000, guid: 04e4b275073e41b40826435108f76702, type: 2}
   - {fileID: 11400000, guid: 2c3244a6ad432e44fbb41afc33dcde91, type: 2}
+  - {fileID: 11400000, guid: b2605da4fafd55040ac7d7bb06c05e57, type: 2}
   errorPanelRect: {fileID: 7138273177905513320}
   errorPopupRect: {fileID: 4129612711150453990}
   errorCodeTitleText: {fileID: 4015988481114659996}
   errorCodeDescriptionText: {fileID: 6459653387840454560}
   mainErrorImage: {fileID: 6354686695420061799}
   calibrationManager: {fileID: 5699860473692572026}
+  currentErrorCode: 0
   errorCodeData: {fileID: 11400000, guid: 2c3244a6ad432e44fbb41afc33dcde91, type: 2}
 --- !u!1001 &1468051207146316505
 PrefabInstance:
