@@ -9,6 +9,7 @@ public class GameCompleteManager : MonoBehaviour {
     [SerializeField] GameCompletePanel gameCompletePanel;
     [SerializeField] FinalCalorieReceiver finalCalorie;
     [SerializeField] private Image gameFinishInfoImage;
+    [SerializeField] private AudioSource audioSource;
     
     public enum GameFinishType {
         OutOfHealth,
@@ -22,6 +23,7 @@ public class GameCompleteManager : MonoBehaviour {
     private class GameFinishInfo {
         public GameFinishType gameFinishType;
         public Sprite sprite;
+        public AudioClip audioClip;
     }
 
     [SerializeField] private bool showGameFinishInfoImage;
@@ -67,6 +69,7 @@ public class GameCompleteManager : MonoBehaviour {
         foreach (GameFinishInfo finishInfo in gameFinishInfos) {
             if(gameFinishType == finishInfo.gameFinishType) {
                 gameOverInfoSprite = finishInfo.sprite;
+                audioSource.PlayOneShot(finishInfo.audioClip);
                 gotSprite = true;
                 break;
             }
