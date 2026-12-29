@@ -5,13 +5,15 @@ using UnityEngine.UI;
 using DG.Tweening;
 using Arcadelx.Analytics;
 
-public class GameCompleteManager : MonoBehaviour {
+public class GameCompleteManager : MonoBehaviour
+{
     [SerializeField] GameCompletePanel gameCompletePanel;
     [SerializeField] FinalCalorieReceiver finalCalorie;
     [SerializeField] private Image gameFinishInfoImage;
     [SerializeField] private AudioSource audioSource;
-    
-    public enum GameFinishType {
+
+    public enum GameFinishType
+    {
         OutOfHealth,
         OutOfTime,
         OutOfBoost,
@@ -20,7 +22,8 @@ public class GameCompleteManager : MonoBehaviour {
     }
 
     [System.Serializable]
-    private class GameFinishInfo {
+    private class GameFinishInfo
+    {
         public GameFinishType gameFinishType;
         public Sprite sprite;
         public AudioClip audioClip;
@@ -29,7 +32,8 @@ public class GameCompleteManager : MonoBehaviour {
     [SerializeField] private bool showGameFinishInfoImage;
     [SerializeField] private List<GameFinishInfo> gameFinishInfos;
 
-    public enum Modes {
+    public enum Modes
+    {
         leftRightUDP,
         doubleHandsUDP,
         singleHandUDP,
@@ -41,7 +45,8 @@ public class GameCompleteManager : MonoBehaviour {
     }
 
     [System.Serializable]
-    private class UDPModesNMaxCalories {
+    private class UDPModesNMaxCalories
+    {
         public Modes mode;
         public float maxCalories;
     }
@@ -54,7 +59,8 @@ public class GameCompleteManager : MonoBehaviour {
     /// <summary>
     /// Awake is called when the script instance is being loaded.
     /// </summary>
-    public void ShowGameCompletePanel(GameCompleteData gameCompleteData, GameFinishType gameFinishType) {
+    public void ShowGameCompletePanel(GameCompleteData gameCompleteData, GameFinishType gameFinishType)
+    {
         AnalyticsManager.LogEvent(GameAnalyticsEvent.GameEnded);
 
         gameCompleteData.calorieLable = "Calories*";
@@ -63,30 +69,36 @@ public class GameCompleteManager : MonoBehaviour {
         finalCalorie.InitializeFinalCalorieReciever();
 
         Sprite gameOverInfoSprite = null;
+        AudioClip selectedClip = null;
 
         bool gotSprite = false;
 
-        foreach (GameFinishInfo finishInfo in gameFinishInfos) {
-            if(gameFinishType == finishInfo.gameFinishType) {
+        foreach (GameFinishInfo finishInfo in gameFinishInfos)
+        {
+            if (gameFinishType == finishInfo.gameFinishType)
+            {
                 gameOverInfoSprite = finishInfo.sprite;
-                audioSource.PlayOneShot(finishInfo.audioClip);
                 gotSprite = true;
+                selectedClip = finishInfo.audioClip;
                 break;
             }
         }
 
         gameFinishInfoImage.sprite = gameOverInfoSprite;
         gameFinishInfoImage.gameObject.SetActive(true);
+        audioSource.PlayOneShot(selectedClip);
 
         gameObject.SetActive(true);
 
         Sequence seq = DOTween.Sequence();
 
-        if (showGameFinishInfoImage && gotSprite) {
+        if (showGameFinishInfoImage && gotSprite)
+        {
             seq.Append(gameFinishInfoImage.rectTransform.SlideInUI(Vector2.left));
             seq.AppendInterval(1.5f);
             seq.Append(gameFinishInfoImage.rectTransform.SlideOutUI(Vector2.left));
-            seq.AppendCallback(() => {
+            seq.AppendCallback(() =>
+            {
                 int finalCalories = finalCalorie.ReceiveCalories();
                 gameCompleteData.caloriesBurned = finalCalories;
 
@@ -97,11 +109,14 @@ public class GameCompleteManager : MonoBehaviour {
                 gameCompletePanel.gameObject.SetActive(true);
             });
 
-        } else {
+        }
+        else
+        {
             gameFinishInfoImage.gameObject.SetActive(false);
 
             seq.AppendInterval(.65f);
-            seq.AppendCallback(() => {
+            seq.AppendCallback(() =>
+            {
                 int finalCalories = finalCalorie.ReceiveCalories();
                 gameCompleteData.caloriesBurned = finalCalories;
 
@@ -116,11 +131,14 @@ public class GameCompleteManager : MonoBehaviour {
 
     }
 
-    private float CalculateFitnessLevel(float currentCalories) {
+    private float CalculateFitnessLevel(float currentCalories)
+    {
         float maxCalories = 4;
 
-        foreach(UDPModesNMaxCalories caloriesNModes in modesNMaxCalories) {
-            if(caloriesNModes.mode == currentMode) {
+        foreach (UDPModesNMaxCalories caloriesNModes in modesNMaxCalories)
+        {
+            if (caloriesNModes.mode == currentMode)
+            {
                 maxCalories = caloriesNModes.maxCalories;
             }
         }
