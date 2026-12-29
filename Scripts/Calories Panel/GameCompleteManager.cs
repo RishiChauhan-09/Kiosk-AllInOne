@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using DG.Tweening;
 using Arcadelx.Analytics;
+using ArcadeLX;
 
 public class GameCompleteManager : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class GameCompleteManager : MonoBehaviour
     [SerializeField] FinalCalorieReceiver finalCalorie;
     [SerializeField] private Image gameFinishInfoImage;
     [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioDucking audioDucking;
 
     public enum GameFinishType
     {
@@ -86,9 +88,9 @@ public class GameCompleteManager : MonoBehaviour
 
         gameFinishInfoImage.sprite = gameOverInfoSprite;
         gameFinishInfoImage.gameObject.SetActive(true);
-        audioSource.PlayOneShot(selectedClip);
 
         gameObject.SetActive(true);
+        audioSource.PlayOneShot(selectedClip);
 
         Sequence seq = DOTween.Sequence();
 
@@ -144,6 +146,11 @@ public class GameCompleteManager : MonoBehaviour
         }
 
         return Mathf.Clamp01(currentCalories / maxCalories);
+    }
+
+    [ContextMenu("Test Game Complete Panel")]
+    private void TestGameCompletePanel() {
+        ShowGameCompletePanel(new GameCompleteData(), GameFinishType.OutOfHealth);
     }
 }
 

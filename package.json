@@ -1,7 +1,7 @@
 
 {
   "name": "com.arcadelx.kiosk-all-in-one",
-  "version": "2.1.10",
+  "version": "2.1.11",
   "displayName": "Kiosk All In One",
   "description": "Reusable All in one for kiosk projects.",
   "unity": "2022.3",
