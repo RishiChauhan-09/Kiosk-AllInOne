@@ -16,4 +16,4 @@ MonoBehaviour:
   ErrorCodeTitle: Too Close to Camera
   ErrorCodeMessage: Please move a little farther away from the camera to continue
     playing.
-  mainImage: {fileID: 21300000, guid: 0d3251b41f3122248b6bdef842dcddb2, type: 3}
+  mainImage: {fileID: 21300000, guid: a97530282f23aae4dbaa33aaf19e9428, type: 3}
