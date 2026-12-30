@@ -15,4 +15,4 @@ MonoBehaviour:
   ErrorCode: 405
   ErrorCodeTitle: Too far to camera
   ErrorCodeMessage: Please step closer to resume game
-  mainImage: {fileID: 21300000, guid: 7846e9b229ae4fd4c99f6ebcbeff1dc1, type: 3}
+  mainImage: {fileID: 21300000, guid: 955d9b713004785419209ceee23b1012, type: 3}
