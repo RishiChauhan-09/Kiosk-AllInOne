@@ -51,6 +51,8 @@ namespace ArcadeLX.Manager {
 
         public void StopCalibration() {
             StopAllCoroutines();
+            exitCountdownRoutine = null;
+            startRoutine = null;
             gameObject.SetActive(false);
         }
 

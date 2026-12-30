@@ -88,7 +88,6 @@ public class GameCompleteManager : MonoBehaviour
         gameFinishInfoImage.gameObject.SetActive(true);
 
         gameObject.SetActive(true);
-        audioSource.PlayOneShot(selectedClip);
 
         Sequence seq = DOTween.Sequence();
 
@@ -108,7 +107,7 @@ public class GameCompleteManager : MonoBehaviour
                 gameCompletePanel.Show(gameCompleteData);
                 gameCompletePanel.gameObject.SetActive(true);
             });
-
+            audioSource.PlayOneShot(selectedClip);
         }
         else
         {
