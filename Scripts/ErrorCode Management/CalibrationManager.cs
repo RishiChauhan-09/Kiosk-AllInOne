@@ -49,13 +49,6 @@ namespace ArcadeLX.Manager {
                 exitCountdownRoutine = StartCoroutine(StartExitCountdown());
         }
 
-        public void StopCalibration() {
-            StopAllCoroutines();
-            exitCountdownRoutine = null;
-            startRoutine = null;
-            gameObject.SetActive(false);
-        }
-
 
         IEnumerator StartSequence() {
             yield return new WaitForSecondsRealtime(1);
@@ -103,6 +96,8 @@ namespace ArcadeLX.Manager {
         }
 
         void TutorialComplete() {
+            exitCountdownRoutine = null;
+            startRoutine = null;
             StopAllCoroutines();
             gameObject.SetActive(false);
             Time.timeScale = 1;
@@ -115,7 +110,6 @@ namespace ArcadeLX.Manager {
         /// <param name="isCalibrated"></param>
         public void SetCalibrated(bool isCalibrated) {
             if (isCalibrated) {
-                StopCalibration();
                 calibrationStatus.gameObject.SetActive(false);
             }
             else
